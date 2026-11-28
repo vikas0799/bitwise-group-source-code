@@ -3,11 +3,11 @@
 import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { UnitLockup } from "@/components/brand/BitwiseLogo";
+import { BitwiseMark } from "@/components/brand/BitwiseLogo";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { contactInfo, units } from "@/lib/data";
-import { unitTheme } from "@/lib/unitTheme";
+import { contactInfo, groupCompanyLine, units } from "@/lib/data";
+import { unitIcon, unitTheme } from "@/lib/unitTheme";
 import { cn } from "@/lib/utils";
 
 /** All four companies get the same card: no company is featured. */
@@ -28,9 +28,10 @@ export default function Companies() {
         <Reveal className="mt-14 grid gap-6 md:grid-cols-2">
           {units.map((unit) => {
             const theme = unitTheme[unit.slug];
+            const Icon = unitIcon[unit.slug];
             return (
               <RevealItem key={unit.slug} as="article" className="card card-hover group flex flex-col overflow-hidden">
-                <Link href={unit.path} className="flex h-full flex-col" aria-label={`${unit.name}: ${unit.sells}`}>
+                <Link href={unit.path} className="flex h-full flex-col">
                   <div className={cn("relative aspect-[16/9] overflow-hidden", theme.soft)}>
                     <Image
                       src={unit.image}
@@ -39,15 +40,33 @@ export default function Companies() {
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <UnitLockup unit={unit} size="md" />
-                    <p className={cn("mt-6 text-xs font-bold uppercase tracking-wider", theme.text)}>
+                    <span
+                      className={cn(
+                        "absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm backdrop-blur",
+                        theme.text
+                      )}
+                    >
+                      <Icon className="size-3.5" aria-hidden="true" />
                       {unit.sells}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-bold">{unit.headline}</h3>
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    {/* brand rule: the company line sits beside the master logo */}
+                    <div className="flex items-center gap-2">
+                      <BitwiseMark className="size-7" />
+                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                        {groupCompanyLine}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-balance text-2xl font-extrabold leading-tight text-ink sm:text-[1.75rem]">
+                      {unit.name}
+                    </h3>
+                    <p className={cn("mt-2 text-base font-semibold", theme.text)}>{unit.headline}</p>
                     <p className="mt-3 text-pretty text-sm leading-7 text-slate-600">{unit.description}</p>
-                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+
+                    <ul className="mt-5 grid gap-2 border-t border-slate-100 pt-5 sm:grid-cols-2">
                       {unit.services.slice(0, 6).map((service) => (
                         <li key={service} className="flex items-start gap-2 text-sm text-slate-600">
                           <CheckCircle2 className={cn("mt-0.5 size-4 shrink-0", theme.text)} aria-hidden="true" />
@@ -55,8 +74,9 @@ export default function Companies() {
                         </li>
                       ))}
                     </ul>
+
                     <span className={cn("mt-auto inline-flex items-center gap-1 pt-7 text-sm font-bold", theme.text)}>
-                      Explore {unit.shortName}
+                      Explore all services
                       <ArrowUpRight
                         className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"

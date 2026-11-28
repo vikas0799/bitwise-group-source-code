@@ -16,7 +16,7 @@ npm run lint && npm run typecheck
 | --- | --- | --- | --- |
 | Bitwise School | Tech training and courses | bitwiseschool.com, /school | school@ (planned) |
 | Bitwise Media & Marketing Services | Social media, ads, branding | /media | media@ (planned) |
-| Bitwise Software Solutions and Consultancy Services | Apps, websites, custom software, consulting | /software | software@ (planned) |
+| Bitwise Software Solutions and AI Consultancy Services | Apps, websites, custom software, consulting | /software | software@ (planned) |
 | Bitwise Data Analysis and Business Support Services | Dashboards, reports, back-office | /analysis | analysis@ (planned) |
 
 - Paths are on bitwiseventuresgroup.org. Until the planned mailboxes exist, every

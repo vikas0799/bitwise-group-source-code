@@ -39,7 +39,8 @@ export type PortfolioItem = {
   description: string;
   image: string;
   tags: readonly string[];
-  result: string;
+  /** "live" = real and public. "sample" = an example of what the company can build. */
+  status: "live" | "sample";
   href?: string;
 };
 
@@ -86,7 +87,7 @@ export const units: readonly Unit[] = [
     sells: "Tech training and courses",
     headline: "Learn. Practice. Succeed.",
     description:
-      "Bitwise School teaches programming, full stack, cloud, data and AI through live and recorded courses, for students, colleges and companies.",
+      "We teach programming, full stack, cloud, data and AI through live and recorded courses, for students, colleges and companies.",
     services: [
       "Programming Languages (Python, Java, C++, JavaScript)",
       "Full Stack Development (Web, Mobile & Desktop)",
@@ -115,7 +116,7 @@ export const units: readonly Unit[] = [
     sells: "Social media, ads, branding",
     headline: "We market. You grow.",
     description:
-      "Bitwise Media & Marketing Services runs your social media, ads, content and branding so the right customers find you and get in touch.",
+      "We run your social media, ads, content and branding so the right customers find you and get in touch.",
     services: [
       "Digital Marketing (SEO, Google Ads, Meta Ads)",
       "Social Media Management",
@@ -137,12 +138,12 @@ export const units: readonly Unit[] = [
   },
   {
     slug: "software",
-    name: "Bitwise Software Solutions and Consultancy Services",
+    name: "Bitwise Software Solutions and AI Consultancy Services",
     shortName: "Software Solutions",
     sells: "Apps, websites, custom software, consulting",
     headline: "Building smart solutions for a better tomorrow.",
     description:
-      "Bitwise Software Solutions and Consultancy Services builds websites, mobile apps, custom software and AI tools, and advises on the right technology.",
+      "We build websites, mobile apps, custom software and AI tools, and advise you on the right technology and AI strategy.",
     services: [
       "Website Development (React, etc.)",
       "Mobile App Development",
@@ -171,7 +172,7 @@ export const units: readonly Unit[] = [
     sells: "Dashboards, reports, back-office",
     headline: "Turning data into decisions.",
     description:
-      "Bitwise Data Analysis and Business Support Services builds dashboards and reports, and handles data entry and back-office work for your team.",
+      "We build dashboards and reports, and handle data entry and back-office work for your team.",
     services: [
       "Excel Dashboards",
       "Power BI Reports",
@@ -204,7 +205,6 @@ export function unitMailto(unit: Unit, subject = "Enquiry") {
 export const navItems: readonly NavItem[] = [
   { label: "About", href: "/#about" },
   { label: "Companies", href: "/#companies" },
-  { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
   { label: "Work", href: "/#portfolio" },
   { label: "Contact", href: "/#contact" }
@@ -264,43 +264,81 @@ export const industries = [
   "Small Businesses"
 ] as const;
 
+// Two projects per company. Only Bitwise School is a live, public project; the
+// rest are sample projects and are labelled that way on the site.
 export const portfolioItems: readonly PortfolioItem[] = [
   {
-    title: "Bitwise School",
+    title: "Bitwise School Learning Platform",
     unit: "school",
     description:
-      "Live and recorded coding courses plus a free, daily-updated opportunities portal for Indian students.",
-    image: "/images/portfolio-cloud-academy.svg",
-    tags: ["LMS", "Courses", "Placement"],
-    result: "Live at bitwiseschool.com",
+      "Live and recorded coding courses, plus a free, daily-updated opportunities portal for Indian students.",
+    image: "/images/work/school-learning-platform.svg",
+    tags: ["Courses", "LMS", "Placement"],
+    status: "live",
     href: "https://www.bitwiseschool.com"
   },
   {
-    title: "AI Operations Console",
-    unit: "software",
-    description:
-      "A role-based workflow platform for service teams with AI triage, SLA tracking and live dashboards.",
-    image: "/images/portfolio-ai-operations.svg",
-    tags: ["SaaS", "AI", "Cloud"],
-    result: "Concept build"
-  },
-  {
-    title: "Executive KPI Command Center",
-    unit: "analysis",
-    description:
-      "Unified Power BI reporting for revenue, operations, customer pipelines and executive review rhythms.",
-    image: "/images/portfolio-kpi-command.svg",
-    tags: ["Power BI", "MIS", "Automation"],
-    result: "Concept build"
-  },
-  {
-    title: "Digital Growth Engine",
+    title: "Restaurant Launch Campaign",
     unit: "media",
     description:
-      "Full-funnel campaign architecture with brand refresh, paid acquisition and conversion analytics.",
-    image: "/images/portfolio-growth-engine.svg",
-    tags: ["SEO", "Ads", "Brand"],
-    result: "Concept build"
+      "Instagram reels, food photography and Meta ads to launch a new restaurant in the city.",
+    image: "/images/work/media-restaurant-campaign.svg",
+    tags: ["Reels", "Meta Ads", "Content"],
+    status: "sample"
+  },
+  {
+    title: "Clinic Booking App",
+    unit: "software",
+    description:
+      "A mobile app for booking doctor appointments, with reminders for patients and an admin panel for the clinic.",
+    image: "/images/work/software-clinic-app.svg",
+    tags: ["Mobile App", "Admin Panel", "Cloud"],
+    status: "sample"
+  },
+  {
+    title: "Retail Sales Dashboard",
+    unit: "analysis",
+    description:
+      "A Power BI dashboard showing daily sales, stock levels and top products across every store branch.",
+    image: "/images/work/data-retail-dashboard.svg",
+    tags: ["Power BI", "KPI", "Retail"],
+    status: "sample"
+  },
+  {
+    title: "Campus Coding Bootcamp",
+    unit: "school",
+    description:
+      "A six-week DSA and full stack bootcamp for a college, with live classes, weekly contests and a leaderboard.",
+    image: "/images/work/school-bootcamp.svg",
+    tags: ["DSA", "Full Stack", "Bootcamp"],
+    status: "sample"
+  },
+  {
+    title: "Startup Brand Identity Kit",
+    unit: "media",
+    description:
+      "Logo, colour palette, typography, business cards and social media templates for a new startup.",
+    image: "/images/work/media-brand-kit.svg",
+    tags: ["Logo", "Branding", "Design"],
+    status: "sample"
+  },
+  {
+    title: "AI Support Chatbot",
+    unit: "software",
+    description:
+      "An AI chatbot that answers customer questions on the website and WhatsApp, trained on the business's own FAQs.",
+    image: "/images/work/software-ai-chatbot.svg",
+    tags: ["AI", "Chatbot", "WhatsApp"],
+    status: "sample"
+  },
+  {
+    title: "Inventory & Billing Back-office",
+    unit: "analysis",
+    description:
+      "Excel automation for stock tracking and GST invoices, with a daily MIS report sent to the owner.",
+    image: "/images/work/data-inventory-billing.svg",
+    tags: ["Excel", "Billing", "MIS"],
+    status: "sample"
   }
 ];
 

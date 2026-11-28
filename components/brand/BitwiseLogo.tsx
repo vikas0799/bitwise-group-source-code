@@ -131,7 +131,7 @@ export function UnitLockup({
         </span>
         <span
           className={cn(
-            "mt-0.5 block text-[0.7rem] font-semibold uppercase tracking-[0.14em]",
+            "mt-0.5 block text-[0.68rem] font-semibold uppercase tracking-[0.08em]",
             tone === "light" ? "text-slate-500" : "text-blue-200/80"
           )}
         >

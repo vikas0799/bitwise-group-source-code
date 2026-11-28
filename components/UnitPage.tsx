@@ -3,11 +3,11 @@
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { UnitLockup } from "@/components/brand/BitwiseLogo";
+import { BitwiseMark, UnitLockup } from "@/components/brand/BitwiseLogo";
 import AnimatedButton from "@/components/ui/AnimatedButton";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { contactInfo, unitMailto, units, type Unit } from "@/lib/data";
+import { contactInfo, groupCompanyLine, unitMailto, units, type Unit } from "@/lib/data";
 import { unitIcon, unitTheme } from "@/lib/unitTheme";
 import { cn } from "@/lib/utils";
 
@@ -51,12 +51,22 @@ export default function UnitPage({ unit }: { unit: Unit }) {
 
         <div className="container-elite relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <div className="animate-fade-up">
-              <UnitLockup unit={unit} size="lg" as="div" />
+            {/* brand rule: the company line sits beside the master logo */}
+            <div className="flex animate-fade-up flex-wrap items-center gap-3">
+              <BitwiseMark className="size-10" />
+              <span className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-500">
+                {groupCompanyLine}
+              </span>
             </div>
+            <h1 className="mt-6 animate-fade-up text-balance text-4xl font-extrabold leading-[1.08] [animation-delay:80ms] sm:text-5xl lg:text-[3.25rem]">
+              {unit.name}
+            </h1>
+            <p className={cn("mt-4 animate-fade-up text-xl font-semibold [animation-delay:140ms] sm:text-2xl", theme.text)}>
+              {unit.headline}
+            </p>
             <p
               className={cn(
-                "mt-8 inline-flex animate-fade-up items-center [animation-delay:80ms] gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider",
+                "mt-5 inline-flex animate-fade-up items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider [animation-delay:180ms]",
                 theme.border,
                 theme.soft,
                 theme.text
@@ -65,10 +75,7 @@ export default function UnitPage({ unit }: { unit: Unit }) {
               <Icon className="size-3.5" aria-hidden="true" />
               {unit.sells}
             </p>
-            <h1 className="mt-5 animate-fade-up text-balance [animation-delay:140ms] text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl">
-              {unit.headline}
-            </h1>
-            <p className="mt-6 max-w-xl animate-fade-up text-pretty text-lg leading-8 text-slate-600 [animation-delay:220ms]">
+            <p className="mt-5 max-w-xl animate-fade-up text-pretty text-lg leading-8 text-slate-600 [animation-delay:220ms]">
               {unit.description}
             </p>
             <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:300ms] sm:flex-row">
