@@ -17,13 +17,14 @@ npm run lint && npm run typecheck
 | Bitwise School | Tech training and courses | bitwiseschool.com, /school | school@ (planned) |
 | Bitwise Media & Marketing Services | Social media, ads, branding | /media | media@ (planned) |
 | Bitwise Software Solutions and Consultancy Services | Apps, websites, custom software, consulting | /software | software@ (planned) |
-| Bitwise Data Analysis & Business Support | Dashboards, reports, back-office | /analysis | analysis@ (planned) |
+| Bitwise Data Analysis and Business Support Services | Dashboards, reports, back-office | /analysis | analysis@ (planned) |
 
 - Paths are on bitwiseventuresgroup.org. Until the planned mailboxes exist, every
   company uses **bitwiseventuresgroup@gmail.com**; mail links put the company name
   in the subject so the shared inbox can be sorted.
-- **The school leads**, so it is listed first and featured. The other three share
-  one site and one inbox for now.
+- **All four companies look the same on the site**: same card, same intro
+  pattern, no featured company. Media, Software and Data share this site and one
+  inbox for now; Bitwise School also has bitwiseschool.com.
 - Every company's site, card and letterhead says **"A Bitwise Ventures Group
   company"** beside the one master Bitwise logo. In code that is `UnitLockup`
   (`components/brand/BitwiseLogo.tsx`); never draw a per-company logo.

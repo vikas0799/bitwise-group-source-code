@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
-/** Where each company sits around the master mark, in % of the visual. */
+/** Where each company sits around the master mark, in % of the visual. Four equal corners. */
 const orbit: { slug: UnitSlug; x: number; y: number }[] = [
-  { slug: "school", x: 50, y: 12 },
-  { slug: "software", x: 12, y: 50 },
-  { slug: "media", x: 88, y: 50 },
-  { slug: "analysis", x: 50, y: 88 }
+  { slug: "school", x: 17, y: 17 },
+  { slug: "media", x: 83, y: 17 },
+  { slug: "software", x: 17, y: 83 },
+  { slug: "analysis", x: 83, y: 83 }
 ];
 
 function Backdrop() {
@@ -114,16 +114,11 @@ function HeroVisual() {
                 <Icon className="size-4 sm:size-5" aria-hidden="true" />
               </span>
               <span className="mt-2 block text-xs font-bold leading-tight text-ink sm:text-sm">
-                {unit.lead ? "Bitwise School" : unit.shortName}
+                {unit.shortName}
               </span>
               <span className="mt-1 hidden text-[0.7rem] leading-snug text-slate-500 xl:block">
                 {unit.sells}
               </span>
-              {unit.lead ? (
-                <span className="absolute -top-2.5 right-3 rounded-full bg-violet-600 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-white shadow">
-                  Lead
-                </span>
-              ) : null}
             </Link>
           </motion.div>
           </div>
@@ -153,13 +148,14 @@ export default function Hero() {
             <span className="text-gradient-animated">technology, data &amp; innovation</span>
           </h1>
           <p className="mt-6 max-w-xl animate-fade-up text-pretty text-lg leading-8 text-slate-600 [animation-delay:180ms]">
-            Four companies under one Bitwise brand. Learn with Bitwise School, then
-            build, market and run your business with our software, media and data teams.
+            Four companies under one Bitwise brand: training, software, marketing and
+            data. Startups, businesses and institutions get every skill they need from one
+            trusted group.
           </p>
           <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:300ms] sm:flex-row">
             <AnimatedButton href="#companies">Explore our companies</AnimatedButton>
-            <AnimatedButton href="/school" variant="secondary">
-              Visit Bitwise School
+            <AnimatedButton href="#contact" variant="secondary">
+              Contact us
             </AnimatedButton>
           </div>
           <div className="mt-10 animate-fade-up [animation-delay:420ms]">

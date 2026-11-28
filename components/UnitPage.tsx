@@ -72,38 +72,31 @@ export default function UnitPage({ unit }: { unit: Unit }) {
               {unit.description}
             </p>
             <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:300ms] sm:flex-row">
-              {unit.externalSite ? (
-                <>
-                  <AnimatedButton
-                    href={unit.externalSite.href}
-                    variant="violet"
-                    icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
-                  >
-                    Visit {unit.externalSite.label}
-                  </AnimatedButton>
-                  <AnimatedButton
-                    href={unitMailto(unit)}
-                    variant="secondary"
-                    icon={<Mail className="size-4" aria-hidden="true" />}
-                  >
-                    Email the school
-                  </AnimatedButton>
-                </>
-              ) : (
-                <>
-                  <AnimatedButton href={unitMailto(unit)} icon={<Mail className="size-4" aria-hidden="true" />}>
-                    Email us
-                  </AnimatedButton>
-                  <AnimatedButton
-                    href={contactInfo.whatsappHref}
-                    variant="secondary"
-                    icon={<MessageCircle className="size-4" aria-hidden="true" />}
-                  >
-                    WhatsApp
-                  </AnimatedButton>
-                </>
-              )}
+              <AnimatedButton href={unitMailto(unit)} icon={<Mail className="size-4" aria-hidden="true" />}>
+                Email us
+              </AnimatedButton>
+              <AnimatedButton
+                href={contactInfo.whatsappHref}
+                variant="secondary"
+                icon={<MessageCircle className="size-4" aria-hidden="true" />}
+              >
+                WhatsApp
+              </AnimatedButton>
             </div>
+            {unit.externalSite ? (
+              <a
+                href={unit.externalSite.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  "mt-5 inline-flex animate-fade-up items-center gap-1 text-sm font-semibold hover:underline [animation-delay:360ms]",
+                  theme.text
+                )}
+              >
+                Also at {unit.externalSite.label}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
 
           <div className="animate-fade-up [animation-delay:200ms]">
@@ -126,7 +119,7 @@ export default function UnitPage({ unit }: { unit: Unit }) {
         <div className="container-elite">
           <SectionTitle
             eyebrow="What we do"
-            title={unit.lead ? "Courses and programs" : "Services"}
+            title="Services"
             description={unit.tagline}
           />
           <Reveal as="ul" className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 type AnimatedButtonProps = {
   children: ReactNode;
   href?: string;
-  variant?: "primary" | "violet" | "secondary" | "ghost" | "light";
+  variant?: "primary" | "secondary" | "ghost" | "light";
   className?: string;
   icon?: ReactNode;
   ariaLabel?: string;
@@ -24,8 +24,6 @@ const variants = {
     "bg-blue-600 text-white shadow-[0_8px_24px_-8px_rgba(37,99,235,0.65)] hover:bg-blue-700 hover:shadow-[0_12px_32px_-10px_rgba(37,99,235,0.8)]",
   secondary:
     "border border-slate-300 bg-white text-ink hover:border-blue-400 hover:text-blue-700",
-  violet:
-    "bg-violet-600 text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.6)] hover:bg-violet-700 hover:shadow-[0_12px_32px_-10px_rgba(124,58,237,0.75)]",
   ghost: "text-blue-700 hover:bg-blue-50 hover:text-blue-900",
   light: "bg-white text-ink shadow-lg hover:bg-blue-50"
 } as const;
@@ -48,7 +46,7 @@ export default function AnimatedButton({
 }: AnimatedButtonProps) {
   const content = (
     <>
-      {variant === "primary" || variant === "violet" ? (
+      {variant === "primary" ? (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-[left,opacity] duration-700 ease-out group-hover:left-full group-hover:opacity-100"

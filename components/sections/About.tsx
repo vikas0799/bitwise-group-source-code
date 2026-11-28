@@ -65,11 +65,6 @@ function GroupStructure() {
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 <span className="text-sm font-semibold text-ink group-hover:text-blue-700">{unit.name}</span>
-                {unit.lead ? (
-                  <span className="ml-auto rounded-full bg-violet-100 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-violet-700">
-                    Lead
-                  </span>
-                ) : null}
               </Link>
             </li>
           );

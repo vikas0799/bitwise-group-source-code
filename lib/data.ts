@@ -25,7 +25,6 @@ export type Unit = {
   /** Planned mailbox name; see the note above `units`. */
   plannedMailbox: string;
   image: string;
-  lead?: boolean;
 };
 
 export type Feature = {
@@ -71,9 +70,10 @@ export const contactInfo = {
 
 /*
  * Brand rules
- * - Bitwise School leads: it is listed first and featured everywhere.
+ * - All four companies are presented the same way on the site: same card,
+ *   same intro pattern, no featured company.
  * - Media, Software and Analysis share this site (bitwiseventuresgroup.org/<slug>)
- *   and one inbox for now.
+ *   and one inbox for now. Bitwise School also has bitwiseschool.com.
  * - Planned mailboxes are school@, media@, software@ and analysis@. Until they
  *   exist, every company uses the group Gmail inbox. Mail links tag the subject
  *   with the company name so the shared inbox can be sorted.
@@ -86,25 +86,27 @@ export const units: readonly Unit[] = [
     sells: "Tech training and courses",
     headline: "Learn. Practice. Succeed.",
     description:
-      "Live and recorded coding courses in DSA, Full Stack, C++, Java and Python, plus corporate training and college partnerships.",
+      "Bitwise School teaches programming, full stack, cloud, data and AI through live and recorded courses, for students, colleges and companies.",
     services: [
-      "C++, Java & Python",
-      "Data Structures & Algorithms",
-      "Full Stack Development",
+      "Programming Languages (Python, Java, C++, JavaScript)",
+      "Full Stack Development (Web, Mobile & Desktop)",
+      "Data Structures & Algorithms (DSA)",
       "Cloud Computing & DevOps",
+      "Data Analytics / Data Science",
+      "Core AI / Machine Learning",
       "AI Tools & Prompt Engineering",
-      "Live & Recorded Courses",
-      "Corporate Training",
-      "Internship & Placement Support",
-      "College / School Partnerships"
+      "Live & Recorded Online Training",
+      "Industrial Training, Workshops & Bootcamps",
+      "College / School Training Partnerships",
+      "Internship & Placement Assistance",
+      "Hiring Support for Companies"
     ],
     tagline: "Learn. Practice. Succeed.",
     path: "/school",
     externalSite: { label: "bitwiseschool.com", href: "https://www.bitwiseschool.com" },
     email: contactInfo.email,
     plannedMailbox: "school@",
-    image: "/images/units/school.svg",
-    lead: true
+    image: "/images/units/school.svg"
   },
   {
     slug: "media",
@@ -113,16 +115,19 @@ export const units: readonly Unit[] = [
     sells: "Social media, ads, branding",
     headline: "We market. You grow.",
     description:
-      "Social media, paid ads and branding that connect your story to the customers who are already looking for it.",
+      "Bitwise Media & Marketing Services runs your social media, ads, content and branding so the right customers find you and get in touch.",
     services: [
+      "Digital Marketing (SEO, Google Ads, Meta Ads)",
       "Social Media Management",
-      "Google Ads",
-      "Meta Ads",
-      "Branding & Identity",
-      "SEO & Digital Marketing",
       "Lead Generation Campaigns",
-      "Reels & Video Content",
-      "Landing Pages"
+      "Performance Marketing",
+      "Video Editing",
+      "Reels / YouTube Content",
+      "Graphic Design",
+      "Branding (Logo, Identity)",
+      "Funnel Building",
+      "Landing Pages",
+      "CRM Automation"
     ],
     tagline: "We market. You grow.",
     path: "/media",
@@ -137,16 +142,21 @@ export const units: readonly Unit[] = [
     sells: "Apps, websites, custom software, consulting",
     headline: "Building smart solutions for a better tomorrow.",
     description:
-      "Websites, mobile apps and custom software, built and explained by the engineer who writes them, with consulting when you need a plan first.",
+      "Bitwise Software Solutions and Consultancy Services builds websites, mobile apps, custom software and AI tools, and advises on the right technology.",
     services: [
-      "Website Development",
+      "Website Development (React, etc.)",
       "Mobile App Development",
-      "Custom Software / SaaS",
+      "Custom Software / SaaS Development",
       "API Development & Integration",
-      "Cloud Setup",
+      "Cloud Setup (AWS, Azure, etc.)",
+      "IT Support & Maintenance",
+      "System Design (ERP, CRM, Dashboards)",
+      "Business Tech Strategy",
+      "Startup Tech Guidance",
       "AI Chatbot Development",
-      "Business Tech Consulting",
-      "Startup Tech Guidance"
+      "AI-Powered Web Applications",
+      "Machine Learning Models",
+      "AI Integration & API Development"
     ],
     tagline: "Building smart solutions for a better tomorrow.",
     path: "/software",
@@ -156,21 +166,24 @@ export const units: readonly Unit[] = [
   },
   {
     slug: "analysis",
-    name: "Bitwise Data Analysis & Business Support",
+    name: "Bitwise Data Analysis and Business Support Services",
     shortName: "Data Analysis",
     sells: "Dashboards, reports, back-office",
     headline: "Turning data into decisions.",
     description:
-      "Dashboards, regular reports and back-office support that turn daily operations and sales data into decisions you can act on.",
+      "Bitwise Data Analysis and Business Support Services builds dashboards and reports, and handles data entry and back-office work for your team.",
     services: [
       "Excel Dashboards",
       "Power BI Reports",
       "Sales / Revenue Analysis",
       "KPI Tracking",
-      "MIS Reporting",
+      "MIS Reporting (Daily / Weekly)",
       "Data Entry / Processing",
+      "Inventory Tracking Systems",
+      "Billing & Backend Operations",
       "CRM Data Handling",
-      "Virtual Assistants"
+      "Virtual Assistants",
+      "BPO / KPO Services"
     ],
     tagline: "Turning data into decisions.",
     path: "/analysis",
@@ -179,9 +192,6 @@ export const units: readonly Unit[] = [
     image: "/images/units/analysis.svg"
   }
 ];
-
-export const leadUnit = units.find((unit) => unit.lead) ?? units[0];
-export const sharedUnits = units.filter((unit) => !unit.lead);
 
 export function getUnit(slug: string) {
   return units.find((unit) => unit.slug === slug);
@@ -194,7 +204,7 @@ export function unitMailto(unit: Unit, subject = "Enquiry") {
 export const navItems: readonly NavItem[] = [
   { label: "About", href: "/#about" },
   { label: "Companies", href: "/#companies" },
-  { label: "School", href: "/school" },
+  { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
   { label: "Work", href: "/#portfolio" },
   { label: "Contact", href: "/#contact" }

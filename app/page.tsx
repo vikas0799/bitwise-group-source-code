@@ -7,6 +7,7 @@ import Contact from "@/components/sections/Contact";
 import Hero from "@/components/sections/Hero";
 import Industries from "@/components/sections/Industries";
 import Portfolio from "@/components/sections/Portfolio";
+import Services from "@/components/sections/Services";
 import ServicesMarquee from "@/components/sections/ServicesMarquee";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <ServicesMarquee />
         <About />
         <Companies />
+        <Services />
         <BrandBanner />
         <WhyChooseUs />
         <Industries />

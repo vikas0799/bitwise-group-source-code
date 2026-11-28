@@ -6,8 +6,8 @@
 
 @layer base {
   html {
+    /* Sections set their own offset (scroll-mt-20) for the fixed header. */
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
     background: var(--background);
     -webkit-text-size-adjust: 100%;
   }

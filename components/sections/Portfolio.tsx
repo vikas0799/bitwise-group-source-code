@@ -49,7 +49,7 @@ export default function Portfolio() {
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
                     <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
                       <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
-                        {unit.lead ? unit.name : unit.shortName}
+                        {unit.shortName}
                       </span>
                       <span
                         className={cn(

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Bitwise Ventures Group"
   },
   description:
-    "Bitwise Ventures Group runs four companies: Bitwise School, Bitwise Media & Marketing Services, Bitwise Software Solutions and Consultancy Services, and Bitwise Data Analysis & Business Support.",
+    "Bitwise Ventures Group runs four companies: Bitwise School, Bitwise Media & Marketing Services, Bitwise Software Solutions and Consultancy Services, and Bitwise Data Analysis and Business Support Services.",
   keywords: [
     "Bitwise Ventures Group",
     "Bitwise School",
