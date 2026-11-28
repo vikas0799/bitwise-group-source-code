@@ -1,36 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Facebook, Globe2, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Twitter } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Facebook, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Twitter } from "lucide-react";
 import { FormEvent, useState } from "react";
 import AnimatedButton from "@/components/ui/AnimatedButton";
-import GlassCard from "@/components/ui/GlassCard";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { contactInfo } from "@/lib/data";
+import { contactInfo, getUnit, units, type UnitSlug } from "@/lib/data";
 
 const contactItems = [
-  {
-    label: "Email",
-    value: contactInfo.email,
-    href: `mailto:${contactInfo.email}`,
-    Icon: Mail
-  },
-  {
-    label: "Mobile",
-    value: contactInfo.phone,
-    href: contactInfo.phoneHref,
-    Icon: Phone
-  },
-  {
-    label: "Website",
-    value: contactInfo.website,
-    href: contactInfo.websiteHref,
-    Icon: Globe2
-  },
+  { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}`, Icon: Mail },
+  { label: "Mobile", value: contactInfo.phone, href: contactInfo.phoneHref, Icon: Phone },
+  { label: "WhatsApp", value: "Chat with us", href: contactInfo.whatsappHref, Icon: MessageCircle },
   {
     label: "Office",
     value: contactInfo.officeAddress,
-    href: "#contact",
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.officeAddress)}`,
     Icon: MapPin
   }
 ] as const;
@@ -41,22 +26,25 @@ const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61578938786384", Icon: Facebook }
 ] as const;
 
-export default function Contact() {
+export default function Contact({ defaultUnit }: { defaultUnit?: UnitSlug }) {
   const [status, setStatus] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // No backend yet: open the visitor's email app with the message filled in.
     const form = new FormData(event.currentTarget);
+    const unit = getUnit(String(form.get("unit") ?? ""));
     const body = [
       `Name: ${form.get("name") ?? ""}`,
       `Email: ${form.get("email") ?? ""}`,
       `Company: ${form.get("company") ?? ""}`,
+      `For: ${unit?.name ?? "Not sure yet"}`,
       "",
       String(form.get("message") ?? "")
     ].join("\n");
-    window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(
-      "Project enquiry from bitwiseventuresgroup.org"
+    const subject = `[${unit?.name ?? "Bitwise Ventures Group"}] Enquiry from bitwiseventuresgroup.org`;
+    window.location.href = `mailto:${unit?.email ?? contactInfo.email}?subject=${encodeURIComponent(
+      subject
     )}&body=${encodeURIComponent(body)}`;
     setStatus(
       `Your email app should now be open. Press Send there. If nothing opened, email ${contactInfo.email} or use WhatsApp.`
@@ -64,62 +52,71 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 relative overflow-hidden bg-white py-24 sm:py-28">
+    <section id="contact" className="section section-tint scroll-mt-20">
       <div className="container-elite">
         <SectionTitle
           eyebrow="Contact"
-          title="Build the next operating advantage with Bitwise Ventures Group."
-          description="Share the goal. We will help shape the right technology, data, marketing or training path."
+          title="Tell us what you want to learn, build or grow."
+          description="Pick the company that fits, or choose “Not sure yet”. Your message opens in your email app, tagged for the right team."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <GlassCard hover={false} className="p-6 sm:p-8">
+        <Reveal className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <RevealItem className="card min-w-0 p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
-                <label className="grid gap-2 text-sm font-semibold text-blue-900">
+                <label className="grid gap-2 text-sm font-semibold text-ink">
                   Full name
-                  <input
-                    name="name"
-                    required
-                    autoComplete="name"
-                    className="min-h-12 rounded-lg border border-blue-300 bg-white px-4 text-sm text-blue-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500"
-                    placeholder="Your name"
-                  />
+                  <input name="name" required autoComplete="name" className="field" placeholder="Your name" />
                 </label>
-                <label className="grid gap-2 text-sm font-semibold text-blue-900">
-                  Work email
+                <label className="grid gap-2 text-sm font-semibold text-ink">
+                  Email
                   <input
                     type="email"
                     name="email"
                     required
                     autoComplete="email"
-                    className="min-h-12 rounded-lg border border-blue-300 bg-white px-4 text-sm text-blue-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500"
+                    className="field"
                     placeholder="you@company.com"
                   />
                 </label>
               </div>
-              <label className="grid gap-2 text-sm font-semibold text-blue-900">
-                Company
-                <input
-                  name="company"
-                  autoComplete="organization"
-                  className="min-h-12 rounded-lg border border-blue-300 bg-white px-4 text-sm text-blue-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500"
-                  placeholder="Company or institution"
-                />
-              </label>
-              <label className="grid gap-2 text-sm font-semibold text-blue-900">
-                What do you want to build?
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-semibold text-ink">
+                  Company or institution
+                  <input name="company" autoComplete="organization" className="field" placeholder="Optional" />
+                </label>
+                <label className="grid min-w-0 gap-2 text-sm font-semibold text-ink">
+                  Which company?
+                  <span className="relative min-w-0">
+                    {/* min-w-0: the longest option name would otherwise widen the whole form on phones */}
+                    <select name="unit" defaultValue={defaultUnit ?? ""} className="field min-w-0 appearance-none truncate pr-10">
+                      <option value="">Not sure yet</option>
+                      {units.map((unit) => (
+                        <option key={unit.slug} value={unit.slug}>
+                          {unit.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </label>
+              </div>
+              <label className="grid gap-2 text-sm font-semibold text-ink">
+                How can we help?
                 <textarea
                   name="message"
                   required
                   rows={5}
-                  className="resize-none rounded-lg border border-blue-300 bg-white px-4 py-3 text-sm leading-7 text-blue-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500"
-                  placeholder="Tell us about the opportunity, challenge or training need."
+                  className="field resize-none leading-7"
+                  placeholder="Tell us about the course, project, campaign or report you need."
                 />
               </label>
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <AnimatedButton icon={<Send className="size-4" aria-hidden="true" />}>
-                  Send Message
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <AnimatedButton type="submit" icon={<Send className="size-4" aria-hidden="true" />}>
+                  Send message
                 </AnimatedButton>
                 <AnimatedButton
                   href={contactInfo.whatsappHref}
@@ -129,84 +126,81 @@ export default function Contact() {
                   WhatsApp
                 </AnimatedButton>
               </div>
-              {status ? (
-                <p className="rounded-lg border border-blue-300 bg-white px-4 py-3 text-sm font-semibold text-blue-700">
-                  {status}
-                </p>
-              ) : null}
+              <AnimatePresence>
+                {status ? (
+                  <motion.p
+                    role="status"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800"
+                  >
+                    {status}
+                  </motion.p>
+                ) : null}
+              </AnimatePresence>
             </form>
-          </GlassCard>
+          </RevealItem>
 
-          <div className="grid gap-6">
-            <GlassCard hover={false} className="p-6 sm:p-8">
-              <div className="grid gap-5">
-                {contactItems.map(({ label, value, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    className="group flex items-center gap-4 rounded-lg border border-blue-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50"
-                  >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white border border-blue-200 text-blue-600">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="block text-xs font-semibold uppercase text-slate-600">
-                        {label}
+          <RevealItem className="card flex min-w-0 flex-col p-6 sm:p-8">
+            <ul className="grid gap-3">
+              {contactItems.map(({ label, value, href, Icon }) => {
+                const external = href.startsWith("http");
+                return (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="group flex items-center gap-4 rounded-2xl border border-slate-200 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/60"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <Icon className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="mt-1 block text-sm font-semibold text-blue-900 group-hover:text-blue-700">
-                        {value}
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                          {label}
+                        </span>
+                        <span className="mt-0.5 block break-words text-sm font-semibold text-ink group-hover:text-blue-700">
+                          {value}
+                        </span>
                       </span>
-                    </span>
-                  </a>
-                ))}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-6 grid gap-4 rounded-2xl bg-slate-50 p-5 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Proprietor</p>
+                <p className="mt-1 text-sm font-semibold text-ink">{contactInfo.proprietor}</p>
               </div>
-              <div className="mt-7 flex gap-3">
-                {socialLinks.map(({ label, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    className="flex size-11 items-center justify-center rounded-lg border border-blue-300 bg-blue-50 text-blue-600 transition-colors hover:border-blue-500 hover:text-blue-700 hover:bg-blue-100"
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-              <div className="mt-7 rounded-lg border border-blue-200 bg-white p-4">
-                <p className="text-xs font-semibold uppercase text-slate-600">Proprietor</p>
-                <p className="mt-1 text-sm font-semibold text-blue-900">{contactInfo.proprietor}</p>
-                <p className="mt-4 text-xs font-semibold uppercase text-slate-600">Contact</p>
-                <p className="mt-1 text-sm font-semibold text-blue-900">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Contact</p>
+                <p className="mt-1 text-sm font-semibold text-ink">
                   {contactInfo.contactPerson}
-                  <span className="block text-slate-600">({contactInfo.contactRole})</span>
+                  <span className="block font-normal text-slate-500">{contactInfo.contactRole}</span>
                 </p>
               </div>
-            </GlassCard>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6 }}
-              className="relative min-h-72 overflow-hidden rounded-lg border border-blue-200 bg-white shadow-md"
-              aria-label="Map placeholder for Bitwise Ventures Group office"
-            >
-              <div className="absolute inset-0 bg-grid-lines bg-[length:42px_42px] opacity-5" />
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-100/40 via-transparent to-blue-50/40" />
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
-                <span className="flex size-14 items-center justify-center rounded-lg bg-blue-600 text-primary-dark shadow-md">
-                  <MapPin className="size-7" aria-hidden="true" />
-                </span>
-                <p className="mt-4 max-w-xs text-sm font-semibold text-blue-900">
-                  Bitwise Ventures Group office presence
-                </p>
-                <p className="mt-2 max-w-xs text-xs leading-5 text-slate-600">
-                  {contactInfo.officeAddress}
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
+            <div className="mt-auto flex gap-3 pt-6">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-11 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:text-blue-700"
+                >
+                  <Icon className="size-5" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </RevealItem>
+        </Reveal>
       </div>
     </section>
   );

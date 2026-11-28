@@ -1,25 +1,34 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import MotionProvider from "@/components/MotionProvider";
+import { siteUrl } from "@/lib/data";
 import "./globals.css";
 
-const siteUrl = "https://www.bitwiseventuresgroup.org";
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bitwise Ventures Group | Technology, Data, Media and Training",
+    default: "Bitwise Ventures Group | School, Software, Media and Data",
     template: "%s | Bitwise Ventures Group"
   },
   description:
-    "Bitwise Ventures Group helps startups, businesses and institutions innovate, transform and grow together through software solutions, data analytics, marketing services and technology training.",
+    "Bitwise Ventures Group runs four companies: Bitwise School, Bitwise Media & Marketing Services, Bitwise Software Solutions and Consultancy Services, and Bitwise Data Analysis & Business Support.",
   keywords: [
     "Bitwise Ventures Group",
+    "Bitwise School",
+    "coding courses",
     "software development",
-    "data analytics",
-    "business operations",
-    "digital marketing",
-    "technology training",
-    "AI integration",
-    "corporate training"
+    "website development",
+    "social media marketing",
+    "data analysis",
+    "Power BI dashboards"
   ],
   authors: [{ name: "Bitwise Ventures Group" }],
   creator: "Bitwise Ventures Group",
@@ -30,22 +39,20 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Bitwise Ventures Group",
     title: "Bitwise Ventures Group",
-    description:
-      "One Vision. Four Powers. Endless Possibilities across software, data analytics, media marketing and technology training.",
+    description: "One Vision. Four Powers. Endless Possibilities.",
     images: [
       {
         url: "/images/bitwise-company-banner.png",
         width: 1983,
         height: 793,
-        alt: "Official Bitwise Ventures Group banner"
+        alt: "Bitwise Ventures Group banner"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Bitwise Ventures Group",
-    description:
-      "Innovate. Transform. Grow Together.",
+    description: "Innovate. Transform. Grow Together.",
     images: ["/images/bitwise-company-banner.png"]
   },
   icons: {
@@ -66,8 +73,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

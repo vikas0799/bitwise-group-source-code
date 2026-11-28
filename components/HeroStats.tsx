@@ -1,34 +1,28 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { heroStats } from "@/lib/data";
 
-function Counter({
-  value,
-  suffix
-}: {
-  value: number;
-  suffix: string;
-}) {
+function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const motionValue = useMotionValue(0);
-  const spring = useSpring(motionValue, { stiffness: 70, damping: 18 });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true });
+  const reduceMotion = useReducedMotion();
+  // Render the real number on the server so it never shows "0" without JS.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (inView) {
-      motionValue.set(value);
-    }
-  }, [inView, motionValue, value]);
-
-  useEffect(() => {
-    return spring.on("change", (latest) => setDisplay(Math.round(latest)));
-  }, [spring]);
+    if (!inView || reduceMotion) return;
+    const controls = animate(0, value, {
+      duration: 1.4,
+      ease: [0.2, 0.7, 0.2, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest))
+    });
+    return () => controls.stop();
+  }, [inView, reduceMotion, value]);
 
   return (
-    <span ref={ref}>
+    <span ref={ref} className="tabular-nums">
       {display}
       {suffix}
     </span>
@@ -37,26 +31,17 @@ function Counter({
 
 export default function HeroStats() {
   return (
-    <div className="grid grid-cols-3 gap-3 sm:max-w-xl">
-      {heroStats.map((stat, index) => (
-        <motion.div
+    <div className="grid max-w-md grid-cols-3 gap-3">
+      {heroStats.map((stat) => (
+        <div
           key={stat.label}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.58 + index * 0.09, duration: 0.5 }}
-          className="rounded-lg border border-blue-300 bg-blue-50 p-3 backdrop-blur-sm sm:p-4"
+          className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-card backdrop-blur sm:p-4"
         >
-          <div className="text-2xl font-semibold text-blue-900 sm:text-3xl">
-            {"value" in stat ? (
-              <Counter value={stat.value} suffix={stat.suffix} />
-            ) : (
-              stat.text
-            )}
+          <div className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+            {"value" in stat ? <Counter value={stat.value} suffix={stat.suffix} /> : stat.text}
           </div>
-          <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
-            {stat.label}
-          </p>
-        </motion.div>
+          <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">{stat.label}</p>
+        </div>
       ))}
     </div>
   );

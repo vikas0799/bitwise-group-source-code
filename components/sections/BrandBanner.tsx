@@ -1,107 +1,61 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Sparkles, Award, Users, Target, Zap } from "lucide-react";
+import { Award, Target, Users, Zap } from "lucide-react";
+import { BitwiseLogo } from "@/components/brand/BitwiseLogo";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const visionPillars = [
-  { icon: Target, label: "One Vision", description: "Clear direction for growth" },
-  { icon: Zap, label: "Four Powers", description: "Technology, Data, Marketing, Education" },
-  { icon: Users, label: "Founder-led", description: "Direct access to the builder" },
-  { icon: Award, label: "Honest Delivery", description: "Clear scope and pricing" }
+  { icon: Target, label: "One Vision", description: "Clear direction for every company in the group" },
+  { icon: Zap, label: "Four Powers", description: "Education, technology, marketing and data" },
+  { icon: Users, label: "Founder-led", description: "Direct access to the person doing the work" },
+  { icon: Award, label: "Honest Delivery", description: "Clear scope, clear pricing, no padding" }
 ] as const;
 
 export default function BrandBanner() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 }
-    }
-  };
-
   return (
-    <section className="relative overflow-hidden bg-white py-20 sm:py-28">
-      <div className="container-elite">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="mb-3">
-              <span className="inline-block rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-600">
-                Brand Identity
-              </span>
-            </div>
-            <h2 className="mb-4 text-4xl sm:text-5xl font-bold leading-tight text-blue-950">
-              Bitwise Ventures Group
-            </h2>
-            <p className="mb-8 text-lg leading-8 text-slate-600">
-              One connected ecosystem bringing together software engineering, data analytics, digital marketing, and technology training to drive innovation and business transformation across industries.
-            </p>
+    <section className="section relative overflow-hidden bg-ink text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-grid-lines-dark bg-[length:56px_56px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
+        <div className="absolute -left-32 top-0 size-[28rem] animate-drift rounded-full bg-blue-600/30 blur-[90px]" />
+        <div className="absolute -right-24 bottom-0 size-[26rem] animate-drift-slow rounded-full bg-violet-600/25 blur-[90px]" />
+      </div>
 
-            {/* Tagline */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="rounded-lg bg-white border-2 border-blue-200 p-6"
-            >
-              <div className="flex items-start gap-3">
-                <Sparkles className="mt-1 size-6 shrink-0 text-blue-600" aria-hidden="true" />
-                <div>
-                  <p className="text-xl font-bold text-blue-950 mb-1">Innovate. Transform. Grow Together.</p>
-                  <p className="text-sm text-blue-700">Our mission guides every project, partnership, and solution we deliver.</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Content - Pillars Grid */}
-          <motion.div
-            className="grid gap-4"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            {visionPillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={pillar.label}
-                  variants={itemVariants}
-                  className="group rounded-xl border-2 border-blue-200 bg-white p-6 hover:shadow-lg hover:border-blue-400 transition-all duration-300"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="rounded-lg bg-blue-600 p-3 text-primary-dark group-hover:bg-blue-700 transition-colors">
-                      <Icon className="size-6" aria-hidden="true" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-blue-950 mb-1">{pillar.label}</h3>
-                      <p className="text-sm text-slate-600">{pillar.description}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+      <div className="container-elite relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div>
+          <SectionTitle
+            align="left"
+            tone="dark"
+            eyebrow="Our promise"
+            title={
+              <>
+                Innovate. Transform.{" "}
+                <span className="bg-gradient-to-r from-blue-300 via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                  Grow Together.
+                </span>
+              </>
+            }
+            description="One connected group bringing together training, software engineering, digital marketing and data analysis. Every company carries the same master Bitwise logo and the same standard of work."
+          />
+          <div className="mt-8 inline-flex rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur">
+            <BitwiseLogo tone="dark" />
+          </div>
         </div>
+
+        <Reveal className="grid gap-4 sm:grid-cols-2">
+          {visionPillars.map(({ icon: Icon, label, description }) => (
+            <RevealItem
+              key={label}
+              className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors duration-300 hover:border-blue-400/50 hover:bg-white/[0.07]"
+            >
+              <span className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white shadow-lg shadow-blue-900/40 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg font-bold text-white">{label}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+            </RevealItem>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

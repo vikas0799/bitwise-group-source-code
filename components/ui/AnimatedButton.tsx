@@ -8,21 +8,32 @@ import { cn } from "@/lib/utils";
 type AnimatedButtonProps = {
   children: ReactNode;
   href?: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "violet" | "secondary" | "ghost" | "light";
   className?: string;
   icon?: ReactNode;
   ariaLabel?: string;
+  type?: "button" | "submit";
+  external?: boolean;
 };
 
 const baseClasses =
-  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500";
+  "group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-300";
 
 const variants = {
   primary:
-    "bg-blue-600 text-white shadow-md hover:bg-blue-700",
+    "bg-blue-600 text-white shadow-[0_8px_24px_-8px_rgba(37,99,235,0.65)] hover:bg-blue-700 hover:shadow-[0_12px_32px_-10px_rgba(37,99,235,0.8)]",
   secondary:
-    "glass-ring border border-blue-300 bg-blue-50 text-blue-700 hover:border-blue-500 hover:bg-blue-100",
-  ghost: "text-blue-700 hover:bg-blue-50 hover:text-blue-900"
+    "border border-slate-300 bg-white text-ink hover:border-blue-400 hover:text-blue-700",
+  violet:
+    "bg-violet-600 text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.6)] hover:bg-violet-700 hover:shadow-[0_12px_32px_-10px_rgba(124,58,237,0.75)]",
+  ghost: "text-blue-700 hover:bg-blue-50 hover:text-blue-900",
+  light: "bg-white text-ink shadow-lg hover:bg-blue-50"
+} as const;
+
+const motionProps = {
+  whileHover: { y: -2 },
+  whileTap: { scale: 0.97 },
+  transition: { type: "spring", stiffness: 400, damping: 22 }
 } as const;
 
 export default function AnimatedButton({
@@ -31,25 +42,37 @@ export default function AnimatedButton({
   variant = "primary",
   className,
   icon,
-  ariaLabel
+  ariaLabel,
+  type = "button",
+  external
 }: AnimatedButtonProps) {
   const content = (
     <>
-      <span>{children}</span>
-      <span className="flex size-4 items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+      {variant === "primary" || variant === "violet" ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-[left,opacity] duration-700 ease-out group-hover:left-full group-hover:opacity-100"
+        />
+      ) : null}
+      <span className="relative">{children}</span>
+      <span className="relative flex size-4 items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
         {icon ?? <ArrowRight className="size-4" aria-hidden="true" />}
       </span>
     </>
   );
 
+  const classes = cn(baseClasses, variants[variant], className);
+
   if (href) {
+    const isExternal = external ?? /^https?:\/\//.test(href);
     return (
       <motion.a
         href={href}
         aria-label={ariaLabel}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.98 }}
-        className={cn(baseClasses, variants[variant], className)}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className={classes}
+        {...motionProps}
       >
         {content}
       </motion.a>
@@ -57,13 +80,7 @@ export default function AnimatedButton({
   }
 
   return (
-    <motion.button
-      type="button"
-      aria-label={ariaLabel}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      className={cn(baseClasses, variants[variant], className)}
-    >
+    <motion.button type={type} aria-label={ariaLabel} className={classes} {...motionProps}>
       {content}
     </motion.button>
   );

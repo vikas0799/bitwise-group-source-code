@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ecfdf5"/>
+      <stop offset="1" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#059669"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#10b981" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#6ee7b7" opacity=".5"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#064e3b" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="100" cy="70" r="150" fill="#a7f3d0" opacity=".5"/>
+  <circle cx="720" cy="450" r="170" fill="#ccfbf1" opacity=".6"/>
+
+  <!-- dashboard -->
+  <g filter="url(#sh)">
+    <rect x="80" y="60" width="520" height="360" rx="20" fill="#ffffff"/>
+  </g>
+  <rect x="80" y="60" width="120" height="360" rx="20" fill="#064e3b"/>
+  <rect x="180" y="60" width="20" height="360" fill="#064e3b"/>
+  <circle cx="112" cy="94" r="12" fill="url(#accent)"/>
+  <g fill="#10b981" opacity=".5">
+    <rect x="102" y="136" width="76" height="10" rx="5" opacity="1"/>
+  </g>
+  <g fill="#ffffff" opacity=".25">
+    <rect x="102" y="166" width="66" height="8" rx="4"/>
+    <rect x="102" y="190" width="56" height="8" rx="4"/>
+    <rect x="102" y="214" width="70" height="8" rx="4"/>
+    <rect x="102" y="238" width="50" height="8" rx="4"/>
+  </g>
+
+  <!-- KPI tiles -->
+  <g>
+    <rect x="222" y="84" width="112" height="70" rx="12" fill="#ecfdf5"/>
+    <rect x="346" y="84" width="112" height="70" rx="12" fill="#ecfdf5"/>
+    <rect x="470" y="84" width="108" height="70" rx="12" fill="#f0fdfa"/>
+    <rect x="236" y="98" width="50" height="7" rx="3.5" fill="#6ee7b7"/>
+    <rect x="236" y="116" width="72" height="16" rx="8" fill="#065f46"/>
+    <rect x="360" y="98" width="44" height="7" rx="3.5" fill="#6ee7b7"/>
+    <rect x="360" y="116" width="62" height="16" rx="8" fill="#065f46"/>
+    <rect x="484" y="98" width="48" height="7" rx="3.5" fill="#5eead4"/>
+    <rect x="484" y="116" width="56" height="16" rx="8" fill="#0f766e"/>
+    <path d="M312 122l8-8 8 8" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M436 122l8-8 8 8" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- line chart -->
+  <rect x="222" y="170" width="236" height="150" rx="12" fill="#f8fafc"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <path d="M238 200h204M238 236h204M238 272h204M238 304h204"/>
+  </g>
+  <path d="M238 290l34-22 32 10 34-38 32 12 36-44 36-14v110H238z" fill="url(#area)"/>
+  <path d="M238 290l34-22 32 10 34-38 32 12 36-44 36-14" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="406" cy="208" r="6" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+
+  <!-- donut -->
+  <rect x="470" y="170" width="108" height="150" rx="12" fill="#f8fafc"/>
+  <circle cx="524" cy="232" r="34" stroke="#d1fae5" stroke-width="16"/>
+  <circle cx="524" cy="232" r="34" stroke="url(#accent)" stroke-width="16" stroke-dasharray="150 214" stroke-linecap="round" transform="rotate(-90 524 232)"/>
+  <rect x="492" y="286" width="64" height="8" rx="4" fill="#a7f3d0"/>
+
+  <!-- bar chart row -->
+  <rect x="222" y="334" width="356" height="66" rx="12" fill="#f8fafc"/>
+  <g fill="#6ee7b7">
+    <rect x="240" y="368" width="20" height="20" rx="4"/>
+    <rect x="270" y="356" width="20" height="32" rx="4"/>
+    <rect x="300" y="362" width="20" height="26" rx="4"/>
+    <rect x="330" y="348" width="20" height="40" rx="4"/>
+    <rect x="390" y="354" width="20" height="34" rx="4"/>
+    <rect x="420" y="364" width="20" height="24" rx="4"/>
+    <rect x="450" y="350" width="20" height="38" rx="4"/>
+    <rect x="510" y="358" width="20" height="30" rx="4"/>
+    <rect x="540" y="352" width="20" height="36" rx="4"/>
+  </g>
+  <rect x="360" y="344" width="20" height="44" rx="4" fill="url(#accent)"/>
+  <rect x="480" y="346" width="20" height="42" rx="4" fill="url(#accent)"/>
+
+  <!-- spreadsheet -->
+  <g filter="url(#sh)">
+    <rect x="560" y="250" width="180" height="200" rx="16" fill="#ffffff"/>
+  </g>
+  <rect x="560" y="250" width="180" height="34" rx="16" fill="url(#accent)"/>
+  <rect x="560" y="268" width="180" height="16" fill="url(#accent)"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <path d="M560 318h180M560 352h180M560 386h180M560 420h180M620 284v166M680 284v166"/>
+  </g>
+  <g fill="#a7f3d0">
+    <rect x="574" y="296" width="34" height="8" rx="4"/>
+    <rect x="634" y="296" width="30" height="8" rx="4"/>
+    <rect x="694" y="296" width="32" height="8" rx="4"/>
+    <rect x="574" y="330" width="28" height="8" rx="4"/>
+    <rect x="634" y="330" width="34" height="8" rx="4"/>
+    <rect x="694" y="330" width="26" height="8" rx="4"/>
+    <rect x="574" y="364" width="34" height="8" rx="4"/>
+    <rect x="634" y="364" width="26" height="8" rx="4"/>
+    <rect x="574" y="398" width="30" height="8" rx="4"/>
+    <rect x="634" y="398" width="32" height="8" rx="4"/>
+    <rect x="694" y="398" width="30" height="8" rx="4"/>
+  </g>
+  <rect x="686" y="358" width="48" height="22" rx="4" fill="none" stroke="#059669" stroke-width="3"/>
+
+  <!-- magnifier -->
+  <g transform="translate(660 110)" filter="url(#sh)">
+    <circle cx="40" cy="40" r="40" fill="#ffffff"/>
+    <circle cx="36" cy="36" r="18" stroke="#059669" stroke-width="7"/>
+    <path d="M50 50l14 14" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#93c5fd" opacity=".5"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1e3a8a" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="700" cy="80" r="160" fill="#bfdbfe" opacity=".55"/>
+  <circle cx="80" cy="460" r="160" fill="#cffafe" opacity=".5"/>
+
+  <!-- browser window -->
+  <g filter="url(#sh)">
+    <rect x="70" y="70" width="470" height="320" rx="18" fill="#ffffff"/>
+  </g>
+  <path d="M70 88a18 18 0 0118-18h434a18 18 0 0118 18v26H70z" fill="#eff6ff"/>
+  <circle cx="96" cy="92" r="6" fill="#f87171"/>
+  <circle cx="116" cy="92" r="6" fill="#fbbf24"/>
+  <circle cx="136" cy="92" r="6" fill="#34d399"/>
+  <rect x="166" y="84" width="220" height="16" rx="8" fill="#ffffff"/>
+  <!-- site hero -->
+  <rect x="96" y="136" width="210" height="16" rx="8" fill="#1e3a8a"/>
+  <rect x="96" y="162" width="170" height="16" rx="8" fill="#1e3a8a"/>
+  <rect x="96" y="194" width="190" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="96" y="210" width="150" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="96" y="234" width="96" height="30" rx="15" fill="url(#accent)"/>
+  <rect x="200" y="234" width="80" height="30" rx="15" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="330" y="132" width="186" height="136" rx="14" fill="url(#accent)" opacity=".9"/>
+  <path d="M330 240l50-44 40 34 30-22 66 50v10H330z" fill="#ffffff" opacity=".35"/>
+  <circle cx="478" cy="168" r="14" fill="#ffffff" opacity=".6"/>
+  <!-- feature cards -->
+  <g fill="#f1f5f9">
+    <rect x="96" y="290" width="130" height="78" rx="12"/>
+    <rect x="240" y="290" width="130" height="78" rx="12"/>
+    <rect x="384" y="290" width="130" height="78" rx="12"/>
+  </g>
+  <g fill="#93c5fd">
+    <rect x="110" y="304" width="24" height="24" rx="7"/>
+    <rect x="254" y="304" width="24" height="24" rx="7"/>
+    <rect x="398" y="304" width="24" height="24" rx="7"/>
+  </g>
+  <g fill="#cbd5e1">
+    <rect x="110" y="340" width="90" height="7" rx="3.5"/>
+    <rect x="254" y="340" width="90" height="7" rx="3.5"/>
+    <rect x="398" y="340" width="90" height="7" rx="3.5"/>
+  </g>
+
+  <!-- phone app -->
+  <g filter="url(#sh)">
+    <rect x="500" y="170" width="160" height="300" rx="28" fill="#0f172a"/>
+  </g>
+  <rect x="510" y="180" width="140" height="280" rx="20" fill="#ffffff"/>
+  <rect x="552" y="188" width="56" height="8" rx="4" fill="#0f172a"/>
+  <rect x="522" y="212" width="116" height="70" rx="12" fill="url(#accent)"/>
+  <rect x="534" y="226" width="56" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+  <rect x="534" y="244" width="80" height="14" rx="7" fill="#ffffff"/>
+  <g>
+    <rect x="522" y="296" width="116" height="36" rx="10" fill="#eff6ff"/>
+    <rect x="522" y="340" width="116" height="36" rx="10" fill="#eff6ff"/>
+    <rect x="522" y="384" width="116" height="36" rx="10" fill="#eff6ff"/>
+    <circle cx="540" cy="314" r="9" fill="#60a5fa"/>
+    <circle cx="540" cy="358" r="9" fill="#22d3ee"/>
+    <circle cx="540" cy="402" r="9" fill="#2563eb"/>
+    <rect x="556" y="310" width="64" height="8" rx="4" fill="#bfdbfe"/>
+    <rect x="556" y="354" width="52" height="8" rx="4" fill="#bfdbfe"/>
+    <rect x="556" y="398" width="70" height="8" rx="4" fill="#bfdbfe"/>
+  </g>
+  <rect x="556" y="440" width="48" height="6" rx="3" fill="#cbd5e1"/>
+
+  <!-- code badge -->
+  <g filter="url(#sh)">
+    <rect x="610" y="60" width="120" height="84" rx="18" fill="url(#accent)"/>
+  </g>
+  <path d="M650 86l-16 16 16 16M690 86l16 16-16 16M676 80l-12 44" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- cloud -->
+  <g filter="url(#sh)">
+    <path d="M690 300h46a30 30 0 000-60 42 42 0 00-80-6 28 28 0 004 66z" fill="#ffffff"/>
+  </g>
+  <path d="M700 276l12-12 12 12M712 264v24" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- gear -->
+  <g transform="translate(110 430)">
+    <circle r="22" fill="none" stroke="#60a5fa" stroke-width="10" stroke-dasharray="9 6"/>
+    <circle r="12" fill="#2563eb"/>
+    <circle r="5" fill="#eff6ff"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Factory, GraduationCap, Leaf, PackageCheck, Rocket, Store } from "lucide-react";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { industries } from "@/lib/data";
 
@@ -17,44 +17,39 @@ const industryCopy = [
 
 export default function Industries() {
   return (
-    <section id="industries" className="scroll-mt-24 relative overflow-hidden bg-white py-24 sm:py-28">
+    <section id="industries" className="section section-tint scroll-mt-20">
       <div className="container-elite">
         <SectionTitle
-          eyebrow="Industries Served"
+          eyebrow="Industries served"
           title="Specialized enough for domain needs. Flexible enough for tomorrow."
           description="Bitwise Ventures Group works across sectors where technology, data and capability building can unlock measurable growth."
         />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry, index) => {
             const Icon = industryIcons[index];
             return (
-              <motion.article
+              <RevealItem
                 key={industry}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.55, delay: index * 0.04 }}
-                whileHover={{ y: -8 }}
-                className="group relative min-h-64 overflow-hidden rounded-lg border border-blue-200 bg-white p-6 shadow-md backdrop-blur-sm"
+                as="article"
+                className="card card-hover group relative min-h-60 overflow-hidden p-7"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-200/20 via-transparent to-blue-100/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="relative z-10 flex h-full flex-col justify-between">
-                  <div>
-                    <Icon className="size-9 text-blue-600" aria-hidden="true" />
-                    <h3 className="mt-7 text-2xl font-semibold text-blue-900">
-                      {industry}
-                    </h3>
-                    <p className="mt-4 text-sm leading-7 text-slate-700">
-                      {industryCopy[index]}
-                    </p>
+                <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-blue-100/0 transition-colors duration-500 group-hover:bg-blue-100/70" />
+                <div className="relative flex h-full flex-col">
+                  <Icon
+                    className="size-9 text-blue-600 transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-7 text-2xl font-bold">{industry}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{industryCopy[index]}</p>
+                  <div className="mt-auto pt-8">
+                    <span className="block h-0.5 w-12 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 transition-[width] duration-500 group-hover:w-full" />
                   </div>
-                  <span className="mt-8 h-px w-full bg-gradient-to-r from-electric-300/70 to-transparent" />
                 </div>
-              </motion.article>
+              </RevealItem>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
